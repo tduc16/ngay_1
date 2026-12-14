@@ -1,11 +1,13 @@
 package org.example;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        ArrayList<Sinh_vien> danhSach = new ArrayList<>();
+//        ArrayList<Sinh_vien> danhSach = new ArrayList<>();
+        HashMap<String, Sinh_vien> danhSach = new HashMap<>();
         int chon;
         do {
             System.out.println("1. Them sv");
@@ -27,7 +29,7 @@ public class Main {
                     System.out.print("Nhap tuoi: ");
                     String tuoi = sc.nextLine();
                     Sinh_vien sv = new Sinh_vien(ten, lop, ma, diaChi, tuoi);
-                    danhSach.add(sv);
+                    danhSach.put(ma,sv);
                     System.out.println("Them thanh cong");
                     break;
                 case 2:
@@ -50,7 +52,7 @@ public class Main {
                     System.out.print("Nhap ten sv: ");
                     String tenTim = sc.nextLine();
                     boolean timThay = false;
-                    for (Sinh_vien s : danhSach) {
+                    for (Sinh_vien s : danhSach.values()) {
                         if (s.getTen_sinh_vien().equalsIgnoreCase(tenTim)) {
                             s.hienThi();
                             timThay = true;
@@ -64,7 +66,7 @@ public class Main {
                     if (danhSach.isEmpty()) {
                         System.out.println("Danh sach trong");
                     } else {
-                        for (Sinh_vien s : danhSach) {
+                        for (Sinh_vien s : danhSach.values()) {
                             s.hienThi();
                         }
                     }
