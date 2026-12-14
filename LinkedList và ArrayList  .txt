@@ -1,0 +1,9 @@
+LinkedList:Sử dụng danh sách liên kết để lưu trữ
+Các phần tử trong List được gọi là node
+ArrayList:Sử dụng mảng động để lưu trữ cả phần tử 
+Các phần tử trong ArrayList được liên kết với một chỉ mục (Index)
+
+Truy xuất các phần tử trong Array List được truy cập nhanh hơn các phần tử trong LinkedList vì LinkedList phải duyệt các phần tử từ đầu cho tới cuối
+
+ArrayList tốt hơn trong việc lưu trữ và truy xuất dữ liệu 
+LinkedList tốt hơn trong việc thao tác dữ liệu (Thêm/Xóa)
