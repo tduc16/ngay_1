@@ -1,21 +1,34 @@
 package org.example;
+
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-//        ArrayList<Sinh_vien> danhSach = new ArrayList<>();
-        HashMap<String, Sinh_vien> danhSach = new HashMap<>();
+        ArrayList<Sinh_vien> danhSach = new ArrayList<>();
         int chon;
         do {
             System.out.println("1. Them sv");
             System.out.println("2. Xoa sv");
             System.out.println("3. Tim sv theo ten");
             System.out.println("4. In danh sach sv");
+            System.out.println("5. Loc sv co diem tren 5");
+            System.out.println("0. Thoat");
             System.out.print("Nhap lua chon: ");
-            chon = Integer.parseInt(sc.nextLine());
+            String input = sc.nextLine();
+            if (input.isEmpty()) {
+                System.out.println("nhap lua chon");
+                chon = -1;
+                continue;
+            }
+            try {
+                chon = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Lua chon phai la mot so!");
+                chon = -1;
+                continue;
+            }
             switch (chon) {
                 case 1:
                     System.out.print("Nhap ma sv: ");
@@ -28,8 +41,10 @@ public class Main {
                     String diaChi = sc.nextLine();
                     System.out.print("Nhap tuoi: ");
                     String tuoi = sc.nextLine();
-                    Sinh_vien sv = new Sinh_vien(ten, lop, ma, diaChi, tuoi);
-                    danhSach.put(ma,sv);
+                    System.out.print("Nhap diem: ");
+                    double diem = Double.parseDouble(sc.nextLine());
+                    Sinh_vien sv = new Sinh_vien(ten, lop, ma, diaChi, tuoi, diem);
+                    danhSach.add(sv);
                     System.out.println("Them thanh cong");
                     break;
                 case 2:
@@ -45,14 +60,16 @@ public class Main {
                         }
                     }
                     if (!daXoa) {
-                        System.out.println("Khong tim thay sv");
+                        System.out.println("Khong tim thay sv!");
                     }
                     break;
                 case 3:
                     System.out.print("Nhap ten sv: ");
                     String tenTim = sc.nextLine();
+
                     boolean timThay = false;
-                    for (Sinh_vien s : danhSach.values()) {
+
+                    for (Sinh_vien s : danhSach) {
                         if (s.getTen_sinh_vien().equalsIgnoreCase(tenTim)) {
                             s.hienThi();
                             timThay = true;
@@ -62,15 +79,27 @@ public class Main {
                         System.out.println("Khong tim thay sv");
                     }
                     break;
+
                 case 4:
                     if (danhSach.isEmpty()) {
                         System.out.println("Danh sach trong");
                     } else {
-                        for (Sinh_vien s : danhSach.values()) {
+                        for (Sinh_vien s : danhSach) {
                             s.hienThi();
                         }
                     }
                     break;
+                case 5:
+                    System.out.println("Danh sach sinh vien co diem tren 5:");
+
+                    danhSach.stream()
+                            .filter(s -> s.getDiem() > 5)
+                            .forEach(s -> s.hienThi());
+                    break;
+                case 0:
+                    System.out.println("Thoat chuong trinh");
+                    break;
+
                 default:
                     System.out.println("Lua chon loi");
             }
